@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FWI Prediction</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center">FWI Prediction</h1>
+
+        <!-- Main Input Form For Sending Data to ML Model -->
+        <form action="{{ url_for('predict') }}" method="post">
+
+            <input type="text" name="Temperature" placeholder="Temperature" required="required" class="form-control mb-2">
+            <input type="text" name="RH" placeholder="Relative Humidity" required="required" class="form-control mb-2">
+            <input type="text" name="Ws" placeholder="Wind Speed" required="required" class="form-control mb-2">
+            <input type="text" name="Rain" placeholder="Rain" required="required" class="form-control mb-2">
+            <input type="text" name="FFMC" placeholder="FFMC" required="required" class="form-control mb-2">
+            <input type="text" name="DMC" placeholder="DMC" required="required" class="form-control mb-2">
+            <input type="text" name="DC" placeholder="DC" required="required" class="form-control mb-2">
+            <input type="text" name="ISI" placeholder="ISI" required="required" class="form-control mb-2">
+            <input type="text" name="BUI" placeholder="BUI" required="required" class="form-control mb-2">
+            <input type="text" name="Classes" placeholder="Classes" required="required" class="form-control mb-2">
+            <input type="text" name="Region" placeholder="Region" required="required" class="form-control mb-2">
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Predict</button>
+        </form>
+
+        <div class="mt-4">
+            <h2>
+                The FWI prediction is: {{ results }}
+            </h2>
+        </div>
+    </div>
+</body>
+</html>
